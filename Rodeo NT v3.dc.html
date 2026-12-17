@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="a36fd76b-965b-4e22-9489-6a3fa03d5490"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Rodeo NT — Northern Territory Rodeo</title>
+<meta name="description" content="Rodeos across the Northern Territory — dates, venues, photos and tickets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Barlow:wght@400;500;600;700&amp;family=Caveat:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#F9F3E4;color:#222222;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#DC6C44;text-decoration:none}
+a:hover{color:#00505D}
+*{box-sizing:border-box}
+::selection{background:#DC6C44;color:#FFFFFF}
+</style>
+</helmet>
+
+<div style="position:relative;overflow-x:clip">
+
+<header style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px clamp(16px,4vw,40px);background:{{ navBg }};box-shadow:{{ navShadow }};transition:background .3s,box-shadow .3s">
+  <a href="#top" aria-label="Rodeo NT home"><img src="assets/rodeo-nt-logo-v3.png" alt="Rodeo Promotions NT" style="height:clamp(46px,5vw,60px);width:auto;display:block"></a>
+  <nav aria-label="Primary" style="display:flex;align-items:center;gap:clamp(14px,1.8vw,26px)">
+    <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+      <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="6">
+        <a href="{{ l.href }}" style="font-weight:600;font-size:16px;white-space:nowrap;color:#F9F3E4" style-hover="color:#DC6C44">{{ l.label }}</a>
+      </sc-for>
+    </sc-if>
+    <div style="display:flex;gap:8px">
+      <a href="https://www.ticketebo.com.au/rodeo-promotions-nt-ltd" target="_blank" rel="noopener" style="font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;background:#DC6C44;color:#FFFFFF;white-space:nowrap" style-hover="background:#F9F3E4;color:#00505D">Book tickets</a>
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}"><a href="#faq" style="font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px;border:2px solid #F9F3E4;color:#F9F3E4;white-space:nowrap" style-hover="background:#F9F3E4;color:#00505D">Contact</a></sc-if>
+      <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}"><button onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" style="font-family:'Barlow',sans-serif;font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px;background:transparent;color:#F9F3E4;border:2px solid #F9F3E4;cursor:pointer">Menu</button></sc-if>
+    </div>
+  </nav>
+</header>
+
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Site menu" style="position:fixed;inset:0;z-index:60;background:#00505D;color:#F9F3E4;display:flex;flex-direction:column;padding:16px clamp(16px,4vw,40px);overflow:auto">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <img src="assets/rodeo-nt-logo-v3.png" alt="Rodeo Promotions NT" style="height:52px;width:auto">
+      <button onClick="{{ toggleMenu }}" style="font-family:'Barlow',sans-serif;font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px;background:transparent;color:#F9F3E4;border:2px solid #F9F3E4;cursor:pointer">Close</button>
+    </div>
+    <nav style="display:flex;flex-direction:column;gap:4px;margin:auto 0;padding:40px 0">
+      <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="6">
+        <a href="{{ l.href }}" onClick="{{ closeMenu }}" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(34px,8vw,64px);line-height:1.15;color:#F9F3E4" style-hover="color:#DC6C44">{{ l.label }}</a>
+      </sc-for>
+    </nav>
+  </div>
+</sc-if>
+
+<!-- HERO -->
+<section id="top" data-screen-label="Hero" style="position:relative;min-height:min(100svh,920px);display:flex;align-items:center;justify-content:center;overflow:hidden;background:#00343C;color:#FFFFFF">
+  <div ref="{{ heroBgRef }}" aria-hidden="true" style="position:absolute;inset:-8% 0;will-change:transform">
+    <img src="https://irp.cdn-website.com/c90228c6/dms3rep/multi/opt/20230708-18-50-27-OM1-P7082061-1920w.jpg" alt="" fetchpriority="high" style="width:100%;height:100%;object-fit:cover;display:block">
+  </div>
+  <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,52,60,.55) 0%,rgba(0,52,60,.25) 40%,rgba(0,52,60,.7) 100%)"></div>
+  <div style="position:relative;max-width:900px;padding:140px 20px 100px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px">
+    <h1 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(44px,7vw,96px);line-height:.98;letter-spacing:-.02em;text-wrap:balance">Rodeo season is on.</h1>
+    <p style="margin:0;font-size:clamp(18px,1.7vw,22px);line-height:1.45;max-width:40ch;text-wrap:pretty">Bulls, broncs and barrels across the Top End — five rodeos from May to September, each with an after party.</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+      <a href="https://www.ticketebo.com.au/rodeo-promotions-nt-ltd" target="_blank" rel="noopener" style="font-weight:700;font-size:17px;padding:14px 26px;border-radius:999px;background:#DC6C44;color:#FFFFFF" style-hover="background:#F9F3E4;color:#00505D">Book tickets</a>
+      <a href="#events" style="font-weight:700;font-size:17px;padding:12px 24px;border-radius:999px;border:2px solid #FFFFFF;color:#FFFFFF" style-hover="background:#FFFFFF;color:#00505D">See the 2026 season</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED POSTER -->
+<section data-screen-label="Next Rodeo" aria-labelledby="next-h" style="background:#00505D;color:#F9F3E4;padding:clamp(48px,6vw,80px) clamp(16px,4vw,40px)">
+  <div data-reveal="" style="max-width:1000px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center">
+    <span style="font-family:'Caveat',cursive;font-weight:700;font-size:28px;color:#DC6C44;transform:rotate(-2deg)">Next up</span>
+    <h2 id="next-h" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(30px,4vw,52px);line-height:1.02;letter-spacing:-.01em">{{ featured.name }} · {{ featured.dow }} {{ featured.dayN }} {{ featured.mon }}</h2>
+    <a href="{{ featured.url }}" target="_blank" rel="noopener" aria-label="{{ featured.name }} tickets" style="display:block;width:100%;border-radius:18px;overflow:hidden;border:6px solid #F9F3E4;box-shadow:0 24px 60px rgba(0,30,36,.45);transform:rotate(-.6deg);transition:transform .3s" style-hover="transform:rotate(0) scale(1.01)">
+      <img src="{{ featured.poster }}" alt="{{ featured.name }} poster" loading="lazy" style="width:100%;height:auto;display:block">
+    </a>
+    <span style="font-size:17px;color:#D6C3A1">{{ featured.venue }} · {{ featured.gates }}</span>
+  </div>
+</section>
+
+<!-- QUICK LINKS -->
+<nav aria-label="Quick links" style="background:#F9F3E4;padding:28px 16px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+  <a href="https://www.ticketebo.com.au/rodeo-promotions-nt-ltd" target="_blank" rel="noopener" style="font-weight:700;font-size:16px;padding:11px 22px;border-radius:999px;background:#DC6C44;color:#FFFFFF" style-hover="background:#00505D;color:#FFFFFF">Buy tickets</a>
+  <a href="#events" style="font-weight:700;font-size:16px;padding:9px 20px;border-radius:999px;border:2px solid #00505D;color:#00505D" style-hover="background:#00505D;color:#F9F3E4">Save the dates</a>
+  <a href="#venues" style="font-weight:700;font-size:16px;padding:9px 20px;border-radius:999px;border:2px solid #00505D;color:#00505D" style-hover="background:#00505D;color:#F9F3E4">Find your arena</a>
+  <a href="#faq" style="font-weight:700;font-size:16px;padding:9px 20px;border-radius:999px;border:2px solid #00505D;color:#00505D" style-hover="background:#00505D;color:#F9F3E4">Know before you go</a>
+</nav>
+
+<!-- EVENTS -->
+<section id="events" data-screen-label="2026 Season" aria-labelledby="events-h" style="background:#F9F3E4;color:#00505D;padding:clamp(40px,6vw,80px) clamp(16px,4vw,40px) clamp(64px,8vw,110px)">
+  <div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+    <div data-reveal="" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
+      <span style="font-family:'Caveat',cursive;font-weight:700;font-size:28px;color:#DC6C44;transform:rotate(-2deg)">Mark the calendar</span>
+      <h2 id="events-h" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:-.02em">The 2026 season.</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px">
+      <sc-for list="{{ events }}" as="e" hint-placeholder-count="5">
+        <article data-reveal="" style="display:flex;flex-direction:column;background:#FFFFFF;border-radius:20px;overflow:hidden;box-shadow:0 2px 0 rgba(0,80,93,.08),0 14px 34px rgba(0,80,93,.08);transition:transform .25s" style-hover="transform:translateY(-4px)">
+          <div style="position:relative">
+            <img src="{{ e.img }}" alt="{{ e.name }}" loading="lazy" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#D6C3A1">
+            <span style="position:absolute;top:14px;left:14px;display:flex;flex-direction:column;align-items:center;min-width:62px;padding:6px 8px;border-radius:12px;background:#F9F3E4;color:#00505D;line-height:1">
+              <span style="font-weight:700;font-size:12px;letter-spacing:.12em">{{ e.dow }}</span>
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:30px">{{ e.dayN }}</span>
+              <span style="font-weight:700;font-size:12px;letter-spacing:.12em;color:#DC6C44">{{ e.mon }}</span>
+            </span>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px">
+            <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;line-height:1.1">{{ e.name }}</h3>
+            <span style="font-size:16px;font-weight:600;color:#222222">{{ e.venue }}</span>
+            <p style="margin:0;font-size:16px;line-height:1.5;color:#222222;text-wrap:pretty">{{ e.events }}</p>
+            <span style="font-size:15px;color:#00505D;font-weight:600">{{ e.gates }}</span>
+            <div style="margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px">
+              <a href="{{ e.url }}" target="_blank" rel="noopener" style="font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;background:#DC6C44;color:#FFFFFF" style-hover="background:#00505D;color:#FFFFFF">Book tickets</a>
+              <a href="#venues" onClick="{{ e.toVenue }}" style="font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px;border:2px solid #00505D;color:#00505D" style-hover="background:#00505D;color:#F9F3E4">Directions</a>
+            </div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT TO EXPECT -->
+<section data-screen-label="What to Expect" aria-labelledby="expect-h" style="position:relative;overflow:hidden;background:#00343C;color:#FFFFFF">
+  <img src="https://irp.cdn-website.com/c90228c6/dms3rep/multi/opt/header-spec-1920w.jpg" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+  <div aria-hidden="true" style="position:absolute;inset:0;background:rgba(0,52,60,.62)"></div>
+  <div data-reveal="" style="position:relative;max-width:820px;margin:0 auto;padding:clamp(90px,12vw,170px) 20px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center">
+    <h2 id="expect-h" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(36px,5.4vw,72px);line-height:1;letter-spacing:-.02em;text-wrap:balance">Rodeo, the Territory way.</h2>
+    <p style="margin:0;font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:46ch">Real stock, local riders and a crowd that stays for the band. Family-friendly rodeos with a licensed bar at every event.</p>
+    <a href="#video" style="font-weight:700;font-size:16px;padding:10px 22px;border-radius:999px;border:2px solid #FFFFFF;color:#FFFFFF" style-hover="background:#FFFFFF;color:#00505D">Watch the highlights</a>
+  </div>
+</section>
+<section aria-label="What's on" style="background:#DC6C44;color:#FFFFFF;padding:clamp(32px,4vw,48px) clamp(16px,4vw,40px)">
+  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px">
+    <sc-for list="{{ features }}" as="f" hint-placeholder-count="4">
+      <div style="display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:16px;border:2px solid rgba(255,255,255,.45)">
+        <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;line-height:1.1">{{ f.t }}</h3>
+        <p style="margin:0;font-size:16px;line-height:1.45;font-weight:500">{{ f.d }}</p>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video" data-screen-label="Highlights" aria-labelledby="video-h" style="background:#00505D;color:#F9F3E4;padding:clamp(64px,8vw,110px) clamp(16px,4vw,40px)">
+  <div style="max-width:1040px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:28px">
+    <div data-reveal="" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
+      <span style="font-family:'Caveat',cursive;font-weight:700;font-size:28px;color:#DC6C44;transform:rotate(-2deg)">Missed one?</span>
+      <h2 id="video-h" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:-.02em">Relive the rodeo.</h2>
+    </div>
+    <button onClick="{{ playMain }}" aria-label="Play Darwin River Tavern Rodeo highlights" style="position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:22px;overflow:hidden;cursor:pointer;background:#003F49;box-shadow:0 24px 60px rgba(0,30,36,.4)" style-hover="filter:brightness(1.08)">
+      <img src="https://irp.cdn-website.com/c90228c6/dms3rep/multi/opt/By-Annabelle-%283%29-1920w.png" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+      <span style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,40,47,.75))"></span>
+      <span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:#DC6C44;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.3)"><span style="width:0;height:0;border-left:24px solid #FFFFFF;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:7px"></span></span>
+      <span style="position:absolute;left:24px;bottom:20px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(18px,2vw,24px);color:#FFFFFF">Darwin River Tavern Rodeo — 2025 recap</span>
+    </button>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+      <sc-for list="{{ clips }}" as="c" hint-placeholder-count="4">
+        <button onClick="{{ c.play }}" style="font-family:'Barlow',sans-serif;font-weight:700;font-size:15px;padding:9px 18px;border-radius:999px;background:transparent;border:2px solid rgba(249,243,228,.5);color:#F9F3E4;cursor:pointer" style-hover="border-color:#DC6C44;background:#DC6C44;color:#FFFFFF">▶ {{ c.t }}</button>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- POLAROIDS -->
+<section id="gallery" data-screen-label="Photos" aria-labelledby="gallery-h" style="background:#F9F3E4;color:#00505D;padding:clamp(64px,8vw,110px) 0 0">
+  <div data-reveal="" style="max-width:1240px;margin:0 auto 36px;padding:0 clamp(16px,4vw,40px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 32px">
+    <h2 id="gallery-h" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(32px,4.4vw,56px);line-height:1.02;letter-spacing:-.02em;max-width:18ch;text-wrap:balance">Where strangers become mates by the last bull.</h2>
+    <a href="https://www.rodeont.com.au/1" target="_blank" rel="noopener" style="font-weight:700;font-size:16px;padding:9px 20px;border-radius:999px;border:2px solid #00505D;color:#00505D" style-hover="background:#00505D;color:#F9F3E4">Buy event photos ↗</a>
+  </div>
+  <div style="display:flex;gap:clamp(14px,2vw,26px);overflow-x:auto;padding:20px max(clamp(16px,4vw,40px),calc((100vw - 1240px)/2 + 40px)) 40px;scroll-snap-type:x proximity;scrollbar-width:none">
+    <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="6">
+      <button onClick="{{ g.open }}" aria-label="Open photo: {{ g.label }}" style="flex:0 0 clamp(220px,22vw,290px);scroll-snap-align:center;border:0;cursor:zoom-in;background:#FFFFFF;padding:12px 12px 14px;border-radius:4px;box-shadow:0 10px 26px rgba(0,80,93,.16);transform:rotate({{ g.rot }});transition:transform .3s;display:flex;flex-direction:column;gap:10px" style-hover="transform:rotate(0) translateY(-6px)">
+        <img src="{{ g.src }}" alt="{{ g.label }}" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#D6C3A1">
+        <span style="font-family:'Caveat',cursive;font-weight:600;font-size:24px;line-height:1;color:#222222;text-align:center">{{ g.label }}</span>
+      </button>
+    </sc-for>
+  </div>
+  <div aria-hidden="true" style="display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 16px 0;color:#DC6C44;font-size:18px;letter-spacing:.3em;overflow:hidden;white-space:nowrap">
+    <span>★★★★★★★★★</span><img src="assets/rodeo-nt-logo-v3.png" alt="" style="height:44px;width:auto"><span>★★★★★★★★★</span>
+  </div>
+</section>
+
+<!-- VENUES -->
+<sc-if value="{{ showMap }}" hint-placeholder-val="{{ true }}">
+<section id="venues" data-screen-label="Venues" aria-labelledby="venues-h" style="background:#F9F3E4;color:#00505D;padding:clamp(56px,7vw,96px) clamp(16px,4vw,40px) clamp(64px,8vw,110px)">
+  <div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
+    <div data-reveal="" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center">
+      <span style="font-family:'Caveat',cursive;font-weight:700;font-size:28px;color:#DC6C44;transform:rotate(-2deg)">Getting there</span>
+      <h2 id="venues-h" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:-.02em">Find your arena.</h2>
+    </div>
+    <div role="tablist" aria-label="Venues" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px">
+      <sc-for list="{{ venues }}" as="v" hint-placeholder-count="4">
+        <button role="tab" aria-selected="{{ v.active }}" onClick="{{ v.pick }}" style="font-family:'Barlow',sans-serif;font-weight:700;font-size:16px;padding:9px 20px;border-radius:999px;border:2px solid #00505D;background:{{ v.bg }};color:{{ v.fg }};cursor:pointer" style-hover="background:#00505D;color:#F9F3E4">{{ v.town }}</button>
+      </sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));background:#FFFFFF;border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(0,80,93,.08)">
+      <div style="display:flex;flex-direction:column">
+        <img src="{{ venue.img }}" alt="{{ venue.venue }}" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#D6C3A1">
+        <div style="padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px">
+          <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:28px;line-height:1.05">{{ venue.venue }}</h3>
+          <span style="font-size:17px;color:#222222">{{ venue.address }}</span>
+          <span style="font-weight:700;font-size:16px;color:#DC6C44">2026: {{ venue.next }}</span>
+          <a href="{{ venue.directions }}" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:6px;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;background:#00505D;color:#F9F3E4" style-hover="background:#DC6C44;color:#FFFFFF">Get directions ↗</a>
+        </div>
+      </div>
+      <iframe title="Map of {{ venue.venue }}" src="{{ venue.embed }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:100%;min-height:360px;border:0;display:block"></iframe>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<!-- PAST RODEOS -->
+<section id="archive" data-screen-label="Past Rodeos" aria-labelledby="archive-h" style="background:#00505D;color:#F9F3E4;padding:clamp(64px,8vw,110px) clamp(16px,4vw,40px)">
+  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(28px,4vw,56px);align-items:start">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div data-reveal="" style="display:flex;flex-direction:column;gap:6px">
+        <span style="font-family:'Caveat',cursive;font-weight:700;font-size:28px;color:#DC6C44">From the archive</span>
+        <h2 id="archive-h" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:-.02em">Past rodeos.</h2>
+      </div>
+      <div role="tablist" aria-label="Season" style="display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{ years }}" as="y" hint-placeholder-count="3">
+          <button role="tab" aria-selected="{{ y.active }}" onClick="{{ y.pick }}" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:18px;padding:8px 20px;border-radius:999px;border:2px solid #F9F3E4;background:{{ y.bg }};color:{{ y.fg }};cursor:pointer" style-hover="background:#F9F3E4;color:#00505D">{{ y.year }}</button>
+        </sc-for>
+      </div>
+      <h3 style="margin:0;font-size:20px;font-weight:600;color:#D6C3A1">{{ arc.headline }}</h3>
+      <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{ arc.events }}" as="ev" hint-placeholder-count="4">
+          <li style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:14px 18px;border-radius:14px;background:#00434E">
+            <span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:700;font-size:18px;line-height:1.2">{{ ev.name }}</span><span style="font-size:15px;color:#D6C3A1">{{ ev.date }}</span></span>
+            <a href="{{ ev.href }}" target="_blank" rel="noopener" style="font-weight:700;font-size:15px;color:#F9F3E4;text-decoration:underline;text-underline-offset:3px" style-hover="color:#DC6C44">{{ ev.cta }} ↗</a>
+          </li>
+        </sc-for>
+      </ul>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+      <sc-for list="{{ arc.gallery }}" as="g" hint-placeholder-count="4">
+        <button onClick="{{ g.open }}" aria-label="Open photo: {{ g.label }}" style="aspect-ratio:1;position:relative;border:0;padding:0;border-radius:16px;cursor:zoom-in;background:#003F49;overflow:hidden" style-hover="filter:brightness(1.12)">
+          <img src="{{ g.src }}" alt="{{ g.label }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+        </button>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- SPONSORS -->
+<section id="sponsors" data-screen-label="Sponsors" aria-labelledby="sponsors-h" style="background:#F9F3E4;color:#00505D;padding:clamp(64px,8vw,110px) clamp(16px,4vw,40px)">
+  <div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:32px">
+    <div data-reveal="" style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center">
+      <span style="font-family:'Caveat',cursive;font-weight:700;font-size:28px;color:#DC6C44;transform:rotate(-2deg)">Thank you</span>
+      <h2 id="sponsors-h" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:-.02em">Backed by the Territory.</h2>
+      <p style="margin:6px 0 0;font-size:18px;max-width:48ch;line-height:1.5;color:#222222">None of this happens without the local businesses and stations who back NT rodeo.</p>
+    </div>
+    <div style="width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px">
+      <sc-for list="{{ sponsors }}" as="s" hint-placeholder-count="8">
+        <div style="aspect-ratio:2/1;border-radius:14px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:11px;color:#00505D;text-align:center;padding:10px">[ {{ s }} logo ]</div>
+      </sc-for>
+    </div>
+    <div style="width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px">
+      <sc-for list="{{ tiers }}" as="t" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:18px;border:2px solid #00505D">
+          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px">{{ t.name }}</span>
+          <ul style="margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.4;color:#222222">
+            <sc-for list="{{ t.perks }}" as="p" hint-placeholder-count="4"><li>{{ p }}</li></sc-for>
+          </ul>
+        </div>
+      </sc-for>
+    </div>
+    <a href="#faq" onClick="{{ toSponsorForm }}" style="font-weight:700;font-size:17px;padding:13px 26px;border-radius:999px;background:#DC6C44;color:#FFFFFF" style-hover="background:#00505D;color:#FFFFFF">Become a sponsor</a>
+  </div>
+</section>
+
+<!-- FAQ + CONTACT -->
+<section id="faq" data-screen-label="FAQ & Contact" aria-labelledby="faq-h" style="background:#FFFFFF;color:#00505D;padding:clamp(64px,8vw,110px) clamp(16px,4vw,40px)">
+  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(28px,4vw,56px);align-items:start">
+    <div style="display:flex;flex-direction:column;gap:22px">
+      <div data-reveal="" style="display:flex;flex-direction:column;gap:6px">
+        <span style="font-family:'Caveat',cursive;font-weight:700;font-size:28px;color:#DC6C44">Know before you go</span>
+        <h2 id="faq-h" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(36px,5vw,64px);line-height:1;letter-spacing:-.02em">Questions, answered.</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;border-top:1px solid rgba(0,80,93,.2)">
+        <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="6">
+          <div style="border-bottom:1px solid rgba(0,80,93,.2)">
+            <button onClick="{{ q.toggle }}" aria-expanded="{{ q.open }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;background:transparent;border:0;cursor:pointer;text-align:left;font-family:'Barlow',sans-serif;font-weight:700;font-size:18px;color:#00505D" style-hover="color:#DC6C44">{{ q.q }}<span style="flex:none;font-size:24px;line-height:1;color:#DC6C44">{{ q.sign }}</span></button>
+            <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 18px;font-size:17px;line-height:1.55;color:#222222;max-width:60ch">{{ q.a }}</p></sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="background:#00505D;color:#F9F3E4;border-radius:22px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <h3 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:30px;line-height:1.05">Get in touch</h3>
+        <p style="margin:0;font-size:16px;line-height:1.5;color:#D6C3A1">Nominations, media, volunteering or sponsorship. Or email <a href="mailto:rpnt1@outlook.com" style="color:#F9F3E4;text-decoration:underline">rpnt1@outlook.com</a></p>
+      </div>
+      <div role="tablist" style="display:flex;gap:6px;padding:4px;border-radius:999px;background:#00434E;align-self:flex-start">
+        <sc-for list="{{ formTabs }}" as="t" hint-placeholder-count="2">
+          <button role="tab" aria-selected="{{ t.active }}" onClick="{{ t.pick }}" style="font-family:'Barlow',sans-serif;font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px;border:0;background:{{ t.bg }};color:{{ t.fg }};cursor:pointer">{{ t.label }}</button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}"><div role="status" style="padding:24px 0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px">Thanks — we'll be in touch.</div></sc-if>
+      <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+        <form onSubmit="{{ send }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#D6C3A1">Name<input required="" autocomplete="name" style="font-family:'Barlow',sans-serif;font-size:17px;padding:12px 14px;border-radius:12px;background:#F9F3E4;color:#00505D;border:2px solid transparent" style-focus="border-color:#DC6C44;outline:none"></label>
+          <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#D6C3A1">Email<input type="email" required="" autocomplete="email" style="font-family:'Barlow',sans-serif;font-size:17px;padding:12px 14px;border-radius:12px;background:#F9F3E4;color:#00505D;border:2px solid transparent" style-focus="border-color:#DC6C44;outline:none"></label>
+          <sc-if value="{{ isSponsor }}" hint-placeholder-val="{{ false }}">
+            <label style="grid-column:1/-1;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#D6C3A1">Business name<input style="font-family:'Barlow',sans-serif;font-size:17px;padding:12px 14px;border-radius:12px;background:#F9F3E4;color:#00505D;border:2px solid transparent" style-focus="border-color:#DC6C44;outline:none"></label>
+          </sc-if>
+          <label style="grid-column:1/-1;display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:#D6C3A1">Message<textarea rows="4" required="" style="font-family:'Barlow',sans-serif;font-size:17px;padding:12px 14px;border-radius:12px;background:#F9F3E4;color:#00505D;border:2px solid transparent;resize:vertical" style-focus="border-color:#DC6C44;outline:none"></textarea></label>
+          <button type="submit" style="justify-self:start;font-family:'Barlow',sans-serif;font-weight:700;font-size:16px;padding:12px 26px;border-radius:999px;background:#DC6C44;color:#FFFFFF;border:0;cursor:pointer" style-hover="background:#F9F3E4;color:#00505D">Send message</button>
+        </form>
+      </sc-if>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING CTA -->
+<section data-screen-label="See You There" aria-labelledby="cta-h" style="position:relative;overflow:hidden;background:#00343C;color:#FFFFFF">
+  <img src="https://irp.cdn-website.com/c90228c6/dms3rep/multi/opt/20230708-18-50-27-OM1-P7082061-1920w.jpg" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 70%">
+  <div aria-hidden="true" style="position:absolute;inset:0;background:rgba(0,52,60,.6)"></div>
+  <div data-reveal="" style="position:relative;padding:clamp(80px,10vw,140px) 20px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center">
+    <img src="assets/rodeo-nt-logo-v3.png" alt="" style="width:min(70vw,300px);height:auto">
+    <h2 id="cta-h" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(34px,4.8vw,60px);line-height:1;letter-spacing:-.02em">See you in the dirt.</h2>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+      <a href="https://www.ticketebo.com.au/rodeo-promotions-nt-ltd" target="_blank" rel="noopener" style="font-weight:700;font-size:17px;padding:14px 26px;border-radius:999px;background:#DC6C44;color:#FFFFFF" style-hover="background:#F9F3E4;color:#00505D">Book tickets</a>
+      <a href="https://www.facebook.com/profile.php?id=61572119393192" target="_blank" rel="noopener" style="font-weight:700;font-size:17px;padding:12px 24px;border-radius:999px;border:2px solid #FFFFFF;color:#FFFFFF" style-hover="background:#FFFFFF;color:#00505D">Follow on Facebook</a>
+    </div>
+  </div>
+</section>
+
+<div aria-hidden="true" style="background:#DC6C44;color:#FFFFFF;padding:18px 0;overflow:hidden;white-space:nowrap;border-top:4px solid #F9F3E4;border-bottom:4px solid #F9F3E4">
+  <div style="display:flex;gap:28px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(22px,2.6vw,34px);justify-content:center">
+    <span>Berrimah</span><span style="color:#00505D">★</span><span>Darwin River</span><span style="color:#00505D">★</span><span>Adelaide River</span><span style="color:#00505D">★</span><span>Katherine</span><span style="color:#00505D">★</span><span>Berrimah</span><span style="color:#00505D">★</span><span>Darwin River</span>
+  </div>
+</div>
+
+<footer style="background:#00343C;color:#F9F3E4">
+  <div style="max-width:1240px;margin:0 auto;padding:56px clamp(16px,4vw,40px) 28px;display:flex;flex-direction:column;gap:36px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:32px">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <img src="assets/rodeo-nt-logo-v3.png" alt="Rodeo Promotions NT" style="width:180px;height:auto">
+        <a href="https://www.ticketebo.com.au/rodeo-promotions-nt-ltd" target="_blank" rel="noopener" style="align-self:flex-start;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;background:#DC6C44;color:#FFFFFF" style-hover="background:#F9F3E4;color:#00505D">Book tickets</a>
+      </div>
+      <nav aria-label="Footer" style="display:flex;flex-direction:column;gap:8px;font-size:16px">
+        <span style="font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#D6C3A1">Explore</span>
+        <sc-for list="{{ navLinks }}" as="l" hint-placeholder-count="6"><a href="{{ l.href }}" style="color:#F9F3E4" style-hover="color:#DC6C44">{{ l.label }}</a></sc-for>
+      </nav>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:16px">
+        <span style="font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#D6C3A1">Follow</span>
+        <a href="https://www.instagram.com/rodeopromotions.nt/" target="_blank" rel="noopener" style="color:#F9F3E4" style-hover="color:#DC6C44">Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61572119393192" target="_blank" rel="noopener" style="color:#F9F3E4" style-hover="color:#DC6C44">Facebook</a>
+        <a href="mailto:rpnt1@outlook.com" style="color:#F9F3E4" style-hover="color:#DC6C44">rpnt1@outlook.com</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <span style="font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#D6C3A1">Rodeo news</span>
+        <sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-weight:700;font-size:17px">Thanks — you're on the list.</span></sc-if>
+        <sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ subscribe }}" style="display:flex;gap:6px;padding:4px;border-radius:999px;background:#F9F3E4">
+            <label for="nl-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label>
+            <input id="nl-email" type="email" required="" placeholder="Your email" style="flex:1;min-width:0;font-family:'Barlow',sans-serif;font-size:16px;padding:8px 12px;background:transparent;color:#00505D;border:0;outline:none">
+            <button type="submit" style="font-family:'Barlow',sans-serif;font-weight:700;font-size:15px;padding:9px 16px;border-radius:999px;background:#DC6C44;color:#FFFFFF;border:0;cursor:pointer">Sign up</button>
+          </form>
+        </sc-if>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid rgba(249,243,228,.2);padding-top:22px">
+      <p style="margin:0;font-size:15px;line-height:1.6;color:#D6C3A1;max-width:72ch">Rodeo NT acknowledges the Traditional Owners of the lands on which our events are held across the Northern Territory, and pays respect to Elders past and present.</p>
+      <span style="font-size:14px;color:#D6C3A1">© 2026 Rodeo Promotions NT Ltd</span>
+    </div>
+  </div>
+</footer>
+
+<sc-if value="{{ videoOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-modal="true" aria-label="Video" style="position:fixed;inset:0;z-index:90;background:rgba(0,30,36,.95);display:flex;align-items:center;justify-content:center;padding:clamp(12px,4vw,60px);color:#F9F3E4">
+    <button onClick="{{ closeVideo }}" aria-label="Close video" style="position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;background:transparent;border:2px solid #F9F3E4;color:#F9F3E4;cursor:pointer;font-size:18px">✕</button>
+    <div style="width:min(100%,1200px);display:flex;flex-direction:column;gap:14px">
+      <div style="aspect-ratio:16/9;border-radius:18px;background:repeating-linear-gradient(135deg,#0F6573 0 12px,#0A5A66 12px 24px);display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:13px;color:#D6C3A1">[ YouTube / Facebook video embed — {{ videoTitle }} ]</div>
+      <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px">{{ videoTitle }}</span>
+    </div>
+  </div>
+</sc-if>
+
+<sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-modal="true" aria-label="Photo viewer" style="position:fixed;inset:0;z-index:90;background:rgba(0,30,36,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:clamp(12px,4vw,60px);color:#F9F3E4">
+    <button onClick="{{ closeLb }}" aria-label="Close" style="position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;background:transparent;border:2px solid #F9F3E4;color:#F9F3E4;cursor:pointer;font-size:18px">✕</button>
+    <img src="{{ lb.src }}" alt="{{ lb.label }}" style="max-width:min(100%,1200px);max-height:76vh;object-fit:contain;display:block;border-radius:10px">
+    <div style="width:min(100%,1100px);display:flex;justify-content:space-between;align-items:center;gap:16px">
+      <button onClick="{{ lbPrev }}" aria-label="Previous photo" style="width:52px;height:52px;border-radius:50%;background:transparent;border:2px solid #F9F3E4;color:#F9F3E4;cursor:pointer;font-size:20px" style-hover="border-color:#DC6C44;color:#DC6C44">←</button>
+      <span style="font-family:'Caveat',cursive;font-weight:700;font-size:28px;text-align:center">{{ lb.label }} · {{ lbPos }}</span>
+      <button onClick="{{ lbNext }}" aria-label="Next photo" style="width:52px;height:52px;border-radius:50%;background:transparent;border:2px solid #F9F3E4;color:#F9F3E4;cursor:pointer;font-size:20px" style-hover="border-color:#DC6C44;color:#DC6C44">→</button>
+    </div>
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;featuredIndex&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[0,1,2,3,4],&quot;default&quot;:2,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Experience&quot;},&quot;showMap&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Experience&quot;}}">
+const C = 'https://irp.cdn-website.com/c90228c6/dms3rep/multi/opt/';
+const IMG = {
+  hero: C + '20230708-18-50-27-OM1-P7082061-1920w.jpg',
+  ride: C + '20230708-19-11-42-OM1-P7082312-640w-679h.webp',
+  canon: C + '20230708-18-39-16-Canon-EOS-1D-X-Mark-IICW03232-312h.jpg',
+  crowd: C + '322688693_505812761533027_7564083784845519853_n-312h.jpg',
+  annabelle: C + 'By-Annabelle-%283%29-1920w.png',
+  bundy: C + 'Try+this+one+%281920+x+800+mm%29-1920w.jpg',
+  spec: C + 'header-spec-1920w.jpg',
+  rocknrodeo: C + 'RockNRodeo-01-646w.png'
+};
+const TE = 'https://www.ticketebo.com.au/rodeo-promotions-nt-ltd';
+const MONS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const EVENTS = [
+  { id: 'katherine', vid: 'katherine', name: 'Katherine Bulls & Barrels', town: 'Katherine', venue: 'Katherine', date: '2026-05-22', dow: 'FRI', events: 'Bull riding and barrel racing.', gates: 'Times coming soon', url: 'https://www.rodeont.com.au/katherine-bulls---barrels-22-may-2026', img: IMG.canon },
+  { id: 'darwinriver', vid: 'darwinriver', name: 'Darwin River Tavern Rodeo', town: 'Darwin River', venue: 'Darwin River Tavern', date: '2026-06-13', dow: 'SAT', events: 'Bucking broncs, bulls, barrels and roping — after party with DJ Sonix & Stereobate.', gates: 'Gates 3pm · Rodeo 5pm', url: TE + '/darwin-river-rodeo', img: IMG.annabelle },
+  { id: 'bundy', vid: 'bundy', name: 'Mt Bundy Rodeo', town: 'Adelaide River', venue: 'Mt Bundy Station, Adelaide River', date: '2026-06-27', dow: 'SAT', events: 'Open & novice bulls, saddle bronc, bareback, station buck jump and mini bulls — then Dr. Elephant and DJ Sonix.', gates: 'Gates 5pm · Rodeo 6pm · Free camping', url: TE, img: IMG.bundy },
+  { id: 'robbie', vid: 'robbie', name: 'Northern Golden Buckle Series Rd. 2', town: 'Berrimah', venue: 'Robbie Robbins Reserve, Berrimah', date: '2026-08-15', dow: 'SAT', events: 'Bull riding, saddle bronc, barrels, roping and mini bulls — The Famed Junkies & DJ Sonix.', gates: 'Gates 3pm · Rodeo 5pm · VIP from 4:30pm', url: TE + '/rodeo-promotions-nt-northern-golden-buckle-rodeo-series-rd-2', img: IMG.spec },
+  { id: 'darwinriver2', vid: 'darwinriver', name: 'Darwin River Rodeo Round 2', town: 'Darwin River', venue: 'Darwin River Tavern', date: '2026-09-12', dow: 'SAT', events: 'Broncs, bulls, barrels and roping — with an after party.', gates: 'Gates 3pm · Rodeo 5pm', url: TE + '/darwin-river-rodeo-2026-rnd-2', img: IMG.hero }
+].map(e => { const [, m, d] = e.date.split('-'); return { ...e, dayN: String(+d), mon: MONS[+m - 1] }; });
+const VENUES = [
+  { id: 'robbie', town: 'Berrimah', venue: 'Robbie Robbins Reserve', address: 'Wongabilla St, Berrimah NT 0828', q: 'Robbie Robbins Reserve, Wongabilla Street, Berrimah NT 0828', img: IMG.spec },
+  { id: 'darwinriver', town: 'Darwin River', venue: 'Darwin River Tavern', address: '185 Darwin River Rd, Darwin River NT 0841', q: '185 Darwin River Road, Darwin River NT 0841', img: IMG.annabelle },
+  { id: 'bundy', town: 'Adelaide River', venue: 'Mt Bundy Station', address: '315 Haynes Rd, Adelaide River NT 0846', q: 'Mt Bundy Station, 315 Haynes Rd, Adelaide River NT 0846', img: IMG.bundy },
+  { id: 'katherine', town: 'Katherine', venue: 'Katherine', address: 'Katherine NT 0850', q: 'Katherine NT 0850', img: IMG.canon }
+].map(v => ({ ...v, embed: 'https://www.google.com/maps?q=' + encodeURIComponent(v.q) + '&z=13&output=embed', directions: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(v.q),
+  next: EVENTS.filter(e => e.vid === v.id).map(e => `${e.dayN} ${e.mon}`).join(' · ') }));
+const FEATURES = [
+  { t: 'Bulls & broncs', d: 'Open and novice bulls, saddle bronc, bareback and station buck jump.' },
+  { t: 'After parties', d: 'Live bands and DJs once the last bull is out of the chute.' },
+  { t: 'Bring the kids', d: 'Mini bulls and barrel racing, with a licensed bar for the grown-ups.' },
+  { t: 'Camp the night', d: 'Free camping at Mt Bundy Station. Bring the swag.' }
+];
+const CLIPS = ['Top End Bull Spectacular 2025', 'Old Mt Bundy Station Rodeo', "Rock 'n Rodeo Muster 2024", 'Golden Buckle Series 2024'];
+const ARCHIVE = [
+  { year: '2026', headline: 'Golden Buckle Series & the Tavern rodeos', photos: [IMG.annabelle, IMG.bundy, IMG.hero, IMG.ride], events: EVENTS.map(e => ({ name: e.name, date: `${e.dow} ${e.dayN} ${e.mon} · ${e.town}`, href: e.url, cta: 'Event info' })) },
+  { year: '2025', headline: 'Sold out at Darwin River', photos: [IMG.ride, IMG.canon, IMG.crowd, IMG.hero], events: [
+    { name: 'Northern Golden Buckle Rodeo Series', date: 'Fri 2 May 2025 · Robbie Robbins Reserve', href: 'https://www.rodeont.com.au/may-rodeo-2025', cta: 'Event info' },
+    { name: 'Darwin River Tavern Rodeo — sold out', date: 'Sat 10 May 2025 · Darwin River', href: 'https://www.rodeont.com.au/darwin-river-9-may-2026', cta: 'Event info' },
+    { name: 'Old Mt Bundy Station Rodeo', date: '2025 · Adelaide River', href: 'https://www.rodeont.com.au/old-mt-bundy-station-rodeo-2025', cta: 'Event info' },
+    { name: 'Top End Bull Spectacular', date: 'Fri 4 Jul 2025', href: 'https://www.rodeont.com.au/top-end-bull-spectacular-4th-of-july-2025', cta: 'Event info' } ] },
+  { year: '2024', headline: "Rock 'n Rodeo Muster & the first Golden Buckle Series", photos: [IMG.rocknrodeo, IMG.crowd, IMG.canon, IMG.ride], events: [
+    { name: 'Golden Buckle Series Round 1', date: 'Mon 29 Apr 2024', href: 'https://www.rodeont.com.au/services', cta: 'Gallery' },
+    { name: "Top End Rock 'n Rodeo Muster", date: 'Sat 11 May 2024', href: 'https://www.rodeont.com.au/10th-may-rodeo-gallery', cta: 'Gallery' },
+    { name: 'Golden Buckle Series Round 2', date: 'Mon 8 Jul 2024', href: 'https://www.rodeont.com.au/8th-july-rodeo-gallery', cta: 'Gallery' },
+    { name: 'Golden Buckle Series Round 3', date: 'Mon 19 Aug 2024', href: 'https://www.rodeont.com.au/19th-august-rodeo-gallery', cta: 'Gallery' } ] }
+];
+const GALLERY = [[IMG.ride, 'Eight seconds'], [IMG.hero, 'Under the lights'], [IMG.annabelle, 'Darwin River'], [IMG.canon, 'Out of the chute'], [IMG.crowd, 'Rodeo night'], [IMG.spec, 'Golden Buckle'], [IMG.bundy, 'Mt Bundy'], [IMG.rocknrodeo, "Rock 'n Rodeo"]].map(([src, label], i) => ({ src, label, rot: ['-3deg', '2deg', '-1.5deg', '3deg', '-2.5deg', '1.5deg', '-2deg', '2.5deg'][i] }));
+const FAQS = [
+  { q: 'Where do I buy tickets?', a: 'All tickets are sold online through Ticketebo. Use any "Book tickets" button on this site to go straight to the right event.' },
+  { q: 'What time do gates open?', a: 'Usually 3pm with the rodeo starting at 5pm. Mt Bundy opens at 5pm with the rodeo at 6pm. Times are listed on each event above.' },
+  { q: 'Is it family friendly?', a: 'Yes. Kids love the mini bulls and barrel racing. There is a licensed bar for adults at every event.' },
+  { q: 'Can I camp at the rodeo?', a: 'Free camping is available on site at Mt Bundy Station. For other venues, check the event page.' },
+  { q: 'How do I nominate as a competitor?', a: 'Get in touch using the form on this page or email rpnt1@outlook.com and we will send nomination details.' },
+  { q: 'Where can I buy event photos?', a: 'Photos from past rodeos are available to buy on our photo page at rodeont.com.au.' }
+];
+const TIERS = [
+  { name: 'Platinum', perks: ['Naming rights to a rodeo or series', 'Arena signage at every event', 'Logo on site, posters and socials', 'VIP area passes'] },
+  { name: 'Event Partner', perks: ['Naming rights to an event or chute', 'Signage at selected rodeos', 'Social media features', 'Hospitality passes'] },
+  { name: 'Community', perks: ['Logo on our sponsor wall', 'Local rodeo signage', 'Thanks from the announcer', 'Volunteer passes'] }
+];
+const SPONSORS = Array.from({ length: 12 }, () => 'Sponsor');
+const NAV = [['#events', 'Events'], ['#venues', 'Venues'], ['#video', 'Highlights'], ['#gallery', 'Photos'], ['#archive', 'Past rodeos'], ['#sponsors', 'Sponsors'], ['#faq', 'FAQ']].map(([href, label]) => ({ href, label }));
+
+class Component extends DCLogic {
+  state = { venue: 'bundy', wide: true, year: '2026', lb: -1, lbList: null, video: null, menu: false, navSolid: false, subscribed: false, formTab: 'contact', sent: false, faq: 0 };
+  heroBgRef = React.createRef();
+  componentDidMount() {
+    this.onResize = () => { const w = window.innerWidth >= 1100; if (w !== this.state.wide) this.setState({ wide: w, menu: w ? false : this.state.menu }); };
+    this.onResize(); window.addEventListener('resize', this.onResize);
+    this.onScroll = () => {
+      const y = window.scrollY;
+      if (this.motion() && this.heroBgRef.current && y < window.innerHeight * 1.2) this.heroBgRef.current.style.transform = `translate3d(0,${y * 0.25}px,0)`;
+      if ((y > 40) !== this.state.navSolid) this.setState({ navSolid: y > 40 });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onKey = e => {
+      if (e.key === 'Escape') this.setState({ lb: -1, video: null, menu: false });
+      if (this.state.lb >= 0 && e.key === 'ArrowRight') this.stepLb(1);
+      if (this.state.lb >= 0 && e.key === 'ArrowLeft') this.stepLb(-1);
+    };
+    window.addEventListener('keydown', this.onKey);
+    setTimeout(() => this.setupReveal(), 50);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('keydown', this.onKey);
+    this.io && this.io.disconnect();
+  }
+  motion() {
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return (this.props.motion ?? true) && !reduced;
+  }
+  setupReveal() {
+    if (!this.motion() || !('IntersectionObserver' in window)) return;
+    const els = document.querySelectorAll('[data-reveal]');
+    els.forEach(el => { el.style.opacity = '0'; el.style.translate = '0 24px'; el.style.transition = 'opacity .7s ease, translate .7s ease, transform .25s'; });
+    this.io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.style.opacity = '1'; en.target.style.translate = '0 0';
+      this.io.unobserve(en.target);
+    }), { threshold: 0.1 });
+    els.forEach(el => this.io.observe(el));
+    setTimeout(() => els.forEach(el => { el.style.opacity = '1'; el.style.translate = '0 0'; }), 6000);
+  }
+  stepLb(dir) { this.setState(s => { const n = s.lbList.length; return { lb: (s.lb + dir + n) % n }; }); }
+  renderVals() {
+    const st = this.state;
+    const arc = ARCHIVE.find(a => a.year === st.year);
+    const arcGallery = arc.photos.map((src, i) => ({ src, label: `${arc.year} season` }));
+    const lbList = st.lbList || GALLERY;
+    const fi = Math.max(0, Math.min(EVENTS.length - 1, this.props.featuredIndex ?? 2));
+    const f = EVENTS[fi];
+    return {
+      navBg: st.navSolid || st.menu ? '#00505D' : 'transparent',
+      navShadow: st.navSolid ? '0 6px 20px rgba(0,30,36,.25)' : 'none',
+      navLinks: NAV, menuOpen: st.menu, wide: st.wide, narrow: !st.wide,
+      toggleMenu: () => this.setState(s => ({ menu: !s.menu })), closeMenu: () => this.setState({ menu: false }),
+      heroBgRef: this.heroBgRef,
+      featured: { ...f, poster: f.img },
+      events: EVENTS.map(e => ({ ...e, toVenue: () => this.setState({ venue: e.vid }) })),
+      features: FEATURES,
+      clips: CLIPS.map(t => ({ t, play: () => this.setState({ video: t }) })),
+      playMain: () => this.setState({ video: 'Darwin River Tavern Rodeo — 2025 recap' }),
+      gallery: GALLERY.map((g, i) => ({ ...g, open: () => this.setState({ lbList: GALLERY, lb: i }) })),
+      showMap: this.props.showMap ?? true,
+      venues: VENUES.map(v => { const on = v.id === st.venue; return { ...v, active: on, bg: on ? '#00505D' : 'transparent', fg: on ? '#F9F3E4' : '#00505D', pick: () => this.setState({ venue: v.id }) }; }),
+      venue: VENUES.find(v => v.id === st.venue),
+      years: ARCHIVE.map(a => { const on = a.year === st.year; return { year: a.year, active: on, bg: on ? '#F9F3E4' : 'transparent', fg: on ? '#00505D' : '#F9F3E4', pick: () => this.setState({ year: a.year }) }; }),
+      arc: { ...arc, gallery: arcGallery.map((g, i) => ({ ...g, open: () => this.setState({ lbList: arcGallery, lb: i }) })) },
+      lbOpen: st.lb >= 0, lb: lbList[Math.max(0, st.lb)] || {}, lbPos: `${st.lb + 1} / ${lbList.length}`,
+      closeLb: () => this.setState({ lb: -1, lbList: null }), lbPrev: () => this.stepLb(-1), lbNext: () => this.stepLb(1),
+      videoOpen: !!st.video, videoTitle: st.video, closeVideo: () => this.setState({ video: null }),
+      faqs: FAQS.map((q, i) => ({ ...q, open: st.faq === i, sign: st.faq === i ? '−' : '+', toggle: () => this.setState(s => ({ faq: s.faq === i ? -1 : i })) })),
+      sponsors: SPONSORS, tiers: TIERS,
+      toSponsorForm: () => this.setState({ formTab: 'sponsor', sent: false }),
+      subscribed: st.subscribed, notSubscribed: !st.subscribed, subscribe: e => { e.preventDefault(); this.setState({ subscribed: true }); },
+      formTabs: [['contact', 'General'], ['sponsor', 'Sponsorship']].map(([id, label]) => { const on = st.formTab === id; return { label, active: on, bg: on ? '#F9F3E4' : 'transparent', fg: on ? '#00505D' : '#F9F3E4', pick: () => this.setState({ formTab: id, sent: false }) }; }),
+      isSponsor: st.formTab === 'sponsor',
+      sent: st.sent, notSent: !st.sent, send: e => { e.preventDefault(); this.setState({ sent: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head><script src="./_runtime/open-from-disk.js" data-key="a36fd76b-965b-4e22-9489-6a3fa03d5490"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Past Rodeos 2024–2026 — Rodeo NT</title>
+<meta name="description" content="Results, galleries and event info from past Rodeo Promotions NT events, including the Golden Buckle Series and Darwin River Tavern Rodeo.">
+<link rel="canonical" href="https://www.rodeont.com.au/past-rodeos">
+<meta name="theme-color" content="#00505D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rodeo NT">
+<meta property="og:title" content="Past Rodeos 2024–2026 — Rodeo NT">
+<meta property="og:description" content="Results, galleries and event info from past Rodeo Promotions NT events, including the Golden Buckle Series and Darwin River Tavern Rodeo.">
+<meta property="og:image" content="https://irp.cdn-website.com/c90228c6/dms3rep/multi/opt/20230708-18-50-27-OM1-P7082061-1920w.jpg">
+<meta property="og:url" content="https://www.rodeont.com.au/past-rodeos">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Barlow:wght@400;500;600;700&amp;family=Caveat:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#00505D;color:#222222;font-family:'Barlow',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#DC6C44;text-decoration:none}
+a:hover{color:#F9F3E4}
+*{box-sizing:border-box}
+::selection{background:#DC6C44;color:#FFFFFF}
+</style>
+</helmet>
+<div style="position:relative;overflow-x:clip">
+<dc-import name="SiteHeader" current="archive" style="position:fixed;top:0;left:0;right:0;z-index:50" hint-size="100%,80px"></dc-import>
+
+<section data-screen-label="Past Rodeos" aria-labelledby="archive-h" style="background:#00505D;color:#F9F3E4;padding:clamp(130px,13vw,170px) clamp(16px,4vw,40px) clamp(64px,8vw,110px);min-height:80vh">
+  <div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(28px,4vw,48px)">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 32px">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <span style="align-self:flex-start;font-family:'Caveat',cursive;font-weight:700;font-size:30px;color:#DC6C44;transform:rotate(-2deg)">From the archive</span>
+        <h1 id="archive-h" style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(44px,7vw,96px);line-height:.98;letter-spacing:-.02em">Past rodeos.</h1>
+      </div>
+      <div role="tablist" aria-label="Season" style="display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{ years }}" as="y" hint-placeholder-count="3">
+          <button role="tab" aria-selected="{{ y.active }}" onClick="{{ y.pick }}" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;padding:10px 24px;border-radius:999px;border:2px solid #F9F3E4;background:{{ y.bg }};color:{{ y.fg }};cursor:pointer" style-hover="background:#F9F3E4;color:#00505D">{{ y.year }}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(28px,4vw,56px);align-items:start">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <h2 style="margin:0;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(26px,3vw,36px);line-height:1.1">{{ arc.year }} — {{ arc.headline }}</h2>
+        <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{ arc.events }}" as="ev" hint-placeholder-count="4">
+            <li style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:14px 18px;border-radius:14px;background:#00434E">
+              <span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:700;font-size:18px;line-height:1.2">{{ ev.name }}</span><span style="font-size:15px;color:#D6C3A1">{{ ev.date }}</span></span>
+              <a href="{{ ev.href }}" target="_blank" rel="noopener" style="font-weight:700;font-size:15px;color:#F9F3E4;text-decoration:underline;text-underline-offset:3px" style-hover="color:#DC6C44">{{ ev.cta }} ↗</a>
+            </li>
+          </sc-for>
+        </ul>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+        <sc-for list="{{ photos }}" as="g" hint-placeholder-count="4">
+          <button onClick="{{ g.open }}" aria-label="Open photo: {{ g.label }}" style="aspect-ratio:1;position:relative;border:0;padding:0;border-radius:16px;cursor:zoom-in;background:#003F49;overflow:hidden" style-hover="filter:brightness(1.12)">
+            <img src="{{ g.src }}" alt="{{ g.label }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+
+<dc-import name="SiteFooter" hint-size="100%,520px"></dc-import>
+
+<sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-modal="true" aria-label="Photo viewer" style="position:fixed;inset:0;z-index:90;background:rgba(0,30,36,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:clamp(12px,4vw,60px);color:#F9F3E4">
+    <button onClick="{{ closeLb }}" aria-label="Close" style="position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;background:transparent;border:2px solid #F9F3E4;color:#F9F3E4;cursor:pointer;font-size:18px">✕</button>
+    <img src="{{ lb.src }}" alt="{{ lb.label }}" style="max-width:min(100%,1200px);max-height:76vh;object-fit:contain;display:block;border-radius:10px">
+    <div style="width:min(100%,1100px);display:flex;justify-content:space-between;align-items:center;gap:16px">
+      <button onClick="{{ lbPrev }}" aria-label="Previous photo" style="width:52px;height:52px;border-radius:50%;background:transparent;border:2px solid #F9F3E4;color:#F9F3E4;cursor:pointer;font-size:20px" style-hover="border-color:#DC6C44;color:#DC6C44">←</button>
+      <span style="font-family:'Caveat',cursive;font-weight:700;font-size:28px;text-align:center">{{ lb.label }} · {{ lbPos }}</span>
+      <button onClick="{{ lbNext }}" aria-label="Next photo" style="width:52px;height:52px;border-radius:50%;background:transparent;border:2px solid #F9F3E4;color:#F9F3E4;cursor:pointer;font-size:20px" style-hover="border-color:#DC6C44;color:#DC6C44">→</button>
+    </div>
+  </div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const C = 'https://irp.cdn-website.com/c90228c6/dms3rep/multi/opt/';
+const IMG = { hero: C + '20230708-18-50-27-OM1-P7082061-1920w.jpg', ride: C + '20230708-19-11-42-OM1-P7082312-640w-679h.webp', canon: C + '20230708-18-39-16-Canon-EOS-1D-X-Mark-IICW03232-312h.jpg', crowd: C + '322688693_505812761533027_7564083784845519853_n-312h.jpg', annabelle: C + 'By-Annabelle-%283%29-1920w.png', bundy: C + 'Try+this+one+%281920+x+800+mm%29-1920w.jpg', rocknrodeo: C + 'RockNRodeo-01-646w.png' };
+const TE = 'https://www.ticketebo.com.au/rodeo-promotions-nt-ltd';
+const ARCHIVE = [
+  { year: '2026', headline: 'Golden Buckle Series & the Tavern rodeos', photos: [IMG.annabelle, IMG.bundy, IMG.hero, IMG.ride], events: [
+    { name: 'Katherine Bulls & Barrels', date: 'Fri 22 May · Katherine', href: 'https://www.rodeont.com.au/katherine-bulls---barrels-22-may-2026', cta: 'Event info' },
+    { name: 'Darwin River Tavern Rodeo', date: 'Sat 13 Jun · Darwin River', href: TE + '/darwin-river-rodeo', cta: 'Event info' },
+    { name: 'Mt Bundy Rodeo', date: 'Sat 27 Jun · Adelaide River', href: TE, cta: 'Event info' },
+    { name: 'Northern Golden Buckle Series Rd. 2', date: 'Sat 15 Aug · Berrimah', href: TE + '/rodeo-promotions-nt-northern-golden-buckle-rodeo-series-rd-2', cta: 'Event info' },
+    { name: 'Darwin River Rodeo Round 2', date: 'Sat 12 Sep · Darwin River', href: TE + '/darwin-river-rodeo-2026-rnd-2', cta: 'Event info' } ] },
+  { year: '2025', headline: 'Sold out at Darwin River', photos: [IMG.ride, IMG.canon, IMG.crowd, IMG.hero], events: [
+    { name: 'Northern Golden Buckle Rodeo Series', date: 'Fri 2 May 2025 · Robbie Robbins Reserve', href: 'https://www.rodeont.com.au/may-rodeo-2025', cta: 'Event info' },
+    { name: 'Darwin River Tavern Rodeo — sold out', date: 'Sat 10 May 2025 · Darwin River', href: 'https://www.rodeont.com.au/darwin-river-9-may-2026', cta: 'Event info' },
+    { name: 'Old Mt Bundy Station Rodeo', date: '2025 · Adelaide River', href: 'https://www.rodeont.com.au/old-mt-bundy-station-rodeo-2025', cta: 'Event info' },
+    { name: 'Top End Bull Spectacular', date: 'Fri 4 Jul 2025', href: 'https://www.rodeont.com.au/top-end-bull-spectacular-4th-of-july-2025', cta: 'Event info' } ] },
+  { year: '2024', headline: "Rock 'n Rodeo Muster & the first Golden Buckle Series", photos: [IMG.rocknrodeo, IMG.crowd, IMG.canon, IMG.ride], events: [
+    { name: 'Golden Buckle Series Round 1', date: 'Mon 29 Apr 2024', href: 'https://www.rodeont.com.au/services', cta: 'Gallery' },
+    { name: "Top End Rock 'n Rodeo Muster", date: 'Sat 11 May 2024', href: 'https://www.rodeont.com.au/10th-may-rodeo-gallery', cta: 'Gallery' },
+    { name: 'Golden Buckle Series Round 2', date: 'Mon 8 Jul 2024', href: 'https://www.rodeont.com.au/8th-july-rodeo-gallery', cta: 'Gallery' },
+    { name: 'Golden Buckle Series Round 3', date: 'Mon 19 Aug 2024', href: 'https://www.rodeont.com.au/19th-august-rodeo-gallery', cta: 'Gallery' } ] }
+];
+class Component extends DCLogic {
+  state = { year: '2025', lb: -1 };
+  componentDidMount() {
+    this.onKey = e => {
+      if (e.key === 'Escape') this.setState({ lb: -1 });
+      if (this.state.lb >= 0 && e.key === 'ArrowRight') this.step(1);
+      if (this.state.lb >= 0 && e.key === 'ArrowLeft') this.step(-1);
+    };
+    window.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); }
+  step(d) { this.setState(s => ({ lb: (s.lb + d + 4) % 4 })); }
+  renderVals() {
+    const st = this.state;
+    const arc = ARCHIVE.find(a => a.year === st.year);
+    const photos = arc.photos.map((src, i) => ({ src, label: `${arc.year} season`, open: () => this.setState({ lb: i }) }));
+    return {
+      years: ARCHIVE.map(a => { const on = a.year === st.year; return { year: a.year, active: on, bg: on ? '#F9F3E4' : 'transparent', fg: on ? '#00505D' : '#F9F3E4', pick: () => this.setState({ year: a.year }) }; }),
+      arc, photos,
+      lbOpen: st.lb >= 0, lb: photos[Math.max(0, st.lb)], lbPos: `${st.lb + 1} / ${photos.length}`,
+      closeLb: () => this.setState({ lb: -1 }), lbPrev: () => this.step(-1), lbNext: () => this.step(1)
+    };
+  }
+}
+</script>
+</body>
+</html>
