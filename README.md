@@ -30,6 +30,23 @@ Anything left out is listed below.
 - `uploads/pasted-1796798617791-0.png`
 - `_runtime/` — what runs the pages in a browser; not part of the design
 
+## Home page design versions
+
+`Home.dc.html` is the current design. Every earlier Home design is kept as its own page so you can open any of them and compare:
+
+| Page | Design |
+|---|---|
+| `Home 7 Mundi layout.dc.html` | Current. Follows the Mundi Mundi Bash homepage: framed poster, ticket card, crew tools, countdown, sticky ticket bar |
+| `Home 6 Event explorer.dc.html` | Editorial layout with a date strip in the hero, "How a rodeo night runs", event explorer and venue route |
+| `Home 5 Show night sentence case.dc.html` | Show night layout in Big Shoulders, normal casing |
+| `Home 4 Editorial.dc.html` | Clean schedule table, "What you'll see" event guide, venue list with directions |
+| `Home 3 Show night.dc.html` | Entertainment layout with giant RODEO wordmark, crossing tickers and tour dates (Anton) |
+| `Home 2 Modern refresh.dc.html` | Modern rounded cards, stats row, scroll animations |
+| `Home 1 Rodeo themed.dc.html` | First rodeo-themed version: lineup poster, event cards, rider quiz |
+| `Home 0 Original.dc.html` | The Home page as first exported from Claude Design |
+
+To make an earlier version the live Home page, copy its contents into `Home.dc.html`.
+
 ## Viewing
 
 Unpack the zip, then double-click a page to open it. Each page has one added script tag, which loads `_runtime/open-from-disk.js`.
